@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 
 set -euo pipefail
+shopt -s dotglob
+
+export HOMEBREW_NO_ENV_HINTS=1
 
 eWMBP=false
 eRMBP=false
@@ -20,9 +23,7 @@ if [[ ! -x /opt/homebrew/bin/brew ]]; then
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
-ln -sf $PWD/.zprofile ~/
-ln -sf $PWD/.zshenv ~/
-ln -sf $PWD/.zshrc ~/
+ln -sf $PWD/zsh/* ~/
 ln -sf $PWD/git ~/.config/
 
 if [[ $eWMBP == true ]]; then
@@ -41,16 +42,20 @@ if [[ $eRMBP == true ]]; then
         "$HOME/.amp/bin/amp" login
     fi
 
+
+    mkdir -p ~/Library/LaunchAgents
     ln -sf $PWD/amp/* ~/.amp/
-    ln -sf $PWD/LaunchAgents ~/Library/
-    if ! launchctl print "gui/$(id -u)/com.ampcode.runner" >/dev/null 2>&1; then
-        launchctl enable "gui/$(id -u)/com.ampcode.runner"
-        launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.ampcode.runner.plist"
-    fi
-    if ! launchctl print "gui/$(id -u)/com.ampcode.orbs" >/dev/null 2>&1; then
-        launchctl enable "gui/$(id -u)/com.ampcode.orbs"
-        launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.ampcode.orbs.plist"
-    fi
+    ln -sf $PWD/LaunchAgents/* ~/Library/
+
+    launchctl bootout "gui/$(id -u)/com.ampcode.runner" 2>/dev/null || true
+    while launchctl print "gui/$(id -u)/com.ampcode.runner" >/dev/null 2>&1; do sleep 0.5; done
+    launchctl enable "gui/$(id -u)/com.ampcode.runner"
+    launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.ampcode.runner.plist"
+
+    launchctl bootout "gui/$(id -u)/com.ampcode.orbs" 2>/dev/null || true
+    while launchctl print "gui/$(id -u)/com.ampcode.orbs" >/dev/null 2>&1; do sleep 0.5; done
+    launchctl enable "gui/$(id -u)/com.ampcode.orbs"
+    launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.ampcode.orbs.plist"
 fi
 
 if ! gh auth status --hostname github.com >/dev/null 2>&1; then
