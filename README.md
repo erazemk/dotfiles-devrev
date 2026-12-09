@@ -1,7 +1,7 @@
 # DevRev-specific dotfiles
 
 Set computer's name in Settings -> About -> Name to either `eWMBP` or `eRMBP`.
-Run `setup.sh`.
+Run `./setup.sh` from within the dotfiles directory.
 
 ## Prerequisites for eRMBP
 

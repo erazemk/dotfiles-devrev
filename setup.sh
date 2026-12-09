@@ -4,7 +4,6 @@ set -euo pipefail
 
 eWMBP=false
 eRMBP=false
-DOTFILES_DIR=$HOME/.config/dotfiles
 
 if [[ $(scutil --get ComputerName) == "eWMBP" ]]; then
     eWMBP=true
@@ -21,10 +20,10 @@ if [[ ! -x /opt/homebrew/bin/brew ]]; then
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
-ln -sf $DOTFILES_DIR/.zprofile ~/
-ln -sf $DOTFILES_DIR/.zshenv ~/
-ln -sf $DOTFILES_DIR/.zshrc ~/
-ln -sf $DOTFILES_DIR/git ~/.config/
+ln -sf $PWD/.zprofile ~/
+ln -sf $PWD/.zshenv ~/
+ln -sf $PWD/.zshrc ~/
+ln -sf $PWD/git ~/.config/
 
 if [[ $eWMBP == true ]]; then
     brew install --cask ampcode/tap/amp@beta pearcleaner rectangle visual-studio-code
@@ -42,8 +41,8 @@ if [[ $eRMBP == true ]]; then
         "$HOME/.amp/bin/amp" login
     fi
 
-    ln -sf $DOTFILES_DIR/amp/* ~/.amp/
-    ln -sf $DOTFILES_DIR/LaunchAgents ~/Library/
+    ln -sf $PWD/amp/* ~/.amp/
+    ln -sf $PWD/LaunchAgents ~/Library/
     if ! launchctl print "gui/$(id -u)/com.ampcode.runner" >/dev/null 2>&1; then
         launchctl enable "gui/$(id -u)/com.ampcode.runner"
         launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.ampcode.runner.plist"
