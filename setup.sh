@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
 eWMBP=false
 eRMBP=false
 DOTFILES_DIR=$HOME/.config/dotfiles
