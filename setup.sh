@@ -45,7 +45,7 @@ if [[ $eRMBP == true ]]; then
 
     mkdir -p ~/Library/LaunchAgents
     ln -sf $PWD/amp/* ~/.amp/
-    ln -sf $PWD/LaunchAgents/* ~/Library/
+    ln -sf $PWD/LaunchAgents/* ~/Library/LaunchAgents/
 
     launchctl bootout "gui/$(id -u)/com.ampcode.runner" 2>/dev/null || true
     while launchctl print "gui/$(id -u)/com.ampcode.runner" >/dev/null 2>&1; do sleep 0.5; done
