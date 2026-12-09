@@ -1,0 +1,23 @@
+[alias]
+a = add
+d = diff
+l = log
+lo = log --oneline
+ch = checkout
+c = commit
+cm = commit -m
+ca = commit --amend
+b = branch
+cl = clone
+ps = push
+pl = pull
+rb = rebase -i
+r = remote
+s = status
+
+[url "git@github.com:"]
+insteadOf = https://github.com/
+
+[user]
+name = Erazem Kokot
+email = erazem.kokot@devrev.ai

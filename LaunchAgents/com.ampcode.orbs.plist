@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.ampcode.orbs</string>
+
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/erazemk/.amp/bin/amp</string>
+		<string>orb</string>
+		<string>provider</string>
+		<string>/Users/erazemk/.amp/dispatch.sh</string>
+	</array>
+
+	<key>WorkingDirectory</key>
+	<string>/Users/erazemk</string>
+
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>ORB_IMAGE</key>
+		<string>us-central1-docker.pkg.dev/amp-prod-0/amp-orb/amp-orb-arm64:latest</string>
+		<key>PATH</key>
+		<string>/Users/erazemk/.local/bin:/Users/erazemk/.local/share/go/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+
+	<key>StandardOutPath</key>
+	<string>/Users/erazemk/.amp/orbs.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/erazemk/.amp/orbs.error.log</string>
+</dict>
+</plist>

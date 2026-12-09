@@ -1,0 +1,10 @@
+# DevRev-specific dotfiles
+
+Set computer's name in Settings -> About -> Name to either `eWMBP` or `eRMBP`.
+Run `setup.sh`.
+
+## Prerequisites for eRMBP
+
+- [Apple Container](https://github.com/apple/container/releases)
+- [AWS VPN](https://aws.amazon.com/vpn/client-vpn-download/)
+- [VSCode CLI](https://code.visualstudio.com/sha/download?build=stable&os=cli-darwin-arm64)

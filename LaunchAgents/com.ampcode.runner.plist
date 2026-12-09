@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.ampcode.runner</string>
+
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/erazemk/.amp/bin/amp</string>
+		<string>--no-tui</string>
+		<string>--runner-id=erazemk-runner</string>
+		<string>--discover-dirs=/Users/erazemk/Code</string>
+		<string>--share-network</string>
+		<string>--remote-control-terminal</string>
+		<string>--remote-control-portals</string>
+		<string>--desktop</string>
+		<string>--amp-env</string>
+	</array>
+
+	<key>WorkingDirectory</key>
+	<string>/Users/erazemk</string>
+
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/Users/erazemk/.local/bin:/Users/erazemk/.local/share/go/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+
+	<key>StandardOutPath</key>
+	<string>/Users/erazemk/.amp/runner.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/erazemk/.amp/runner.error.log</string>
+</dict>
+</plist>
