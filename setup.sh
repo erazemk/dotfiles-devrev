@@ -69,6 +69,10 @@ if [[ $eRMBP == true ]]; then
         mv $HOME/com.visualstudio.code.tunnel.plist $HOME/Library/LaunchAgents/
         launchctl bootstrap gui/$(id -u) $HOME/Library/LaunchAgents/com.visualstudio.code.tunnel.plist
     fi
+
+    if [ "$(pmset -g | awk '$1 == "SleepDisabled" {print $2}')" != 1 ]; then
+        sudo pmset -c disablesleep 1
+    fi
 fi
 
 if ! gh auth status --hostname github.com >/dev/null 2>&1; then
