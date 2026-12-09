@@ -52,6 +52,7 @@ if [[ $eRMBP == true ]]; then
     launchctl enable "gui/$(id -u)/com.ampcode.runner"
     launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.ampcode.runner.plist"
 
+    "$HOME/.amp/bin/amp" orb provider ensure --default erazemk-orbs
     launchctl bootout "gui/$(id -u)/com.ampcode.orbs" 2>/dev/null || true
     while launchctl print "gui/$(id -u)/com.ampcode.orbs" >/dev/null 2>&1; do sleep 0.5; done
     launchctl enable "gui/$(id -u)/com.ampcode.orbs"
