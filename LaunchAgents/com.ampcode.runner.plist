@@ -31,8 +31,6 @@
 	<true/>
 	<key>KeepAlive</key>
 	<true/>
-	<key>ProcessType</key>
-	<string>Interactive</string>
 
 	<key>StandardOutPath</key>
 	<string>/Users/erazemk/.amp/runner.log</string>

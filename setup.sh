@@ -23,8 +23,8 @@ if [[ ! -x /opt/homebrew/bin/brew ]]; then
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
-ln -sf $PWD/zsh/* ~/
-ln -sf $PWD/git ~/.config/
+ln -sf $PWD/zsh/* $HOME/
+ln -sf $PWD/git $HOME/.config/
 
 if [[ $eWMBP == true ]]; then
     brew install --cask ampcode/tap/amp@beta pearcleaner rectangle visual-studio-code
@@ -35,7 +35,7 @@ if [[ $eRMBP == true ]]; then
     brew install awscli gh go jq tmux
 
     if [[ ! -x "$HOME/.amp/bin/amp" ]]; then
-    curl -fsSL https://ampcode.com/install.sh | bash
+        curl -fsSL https://ampcode.com/install.sh | bash
     fi
 
     if [[ "$("$HOME/.amp/bin/amp" account list)" == "No saved accounts." ]]; then
@@ -43,9 +43,9 @@ if [[ $eRMBP == true ]]; then
     fi
 
 
-    mkdir -p ~/Library/LaunchAgents
-    ln -sf $PWD/amp/* ~/.amp/
-    ln -sf $PWD/LaunchAgents/* ~/Library/LaunchAgents/
+    mkdir -p $HOME/Library/LaunchAgents
+    ln -sf $PWD/amp/* $HOME/.amp/
+    ln -sf $PWD/LaunchAgents/* $HOME/Library/LaunchAgents/
 
     launchctl bootout "gui/$(id -u)/com.ampcode.runner" 2>/dev/null || true
     while launchctl print "gui/$(id -u)/com.ampcode.runner" >/dev/null 2>&1; do sleep 0.5; done
@@ -56,6 +56,19 @@ if [[ $eRMBP == true ]]; then
     while launchctl print "gui/$(id -u)/com.ampcode.orbs" >/dev/null 2>&1; do sleep 0.5; done
     launchctl enable "gui/$(id -u)/com.ampcode.orbs"
     launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.ampcode.orbs.plist"
+
+    mkdir -p $HOME/.local/bin
+
+    if [[ ! -x "$HOME/.local/bin/code" ]]; then
+        curl -fsSL 'https://code.visualstudio.com/sha/download?build=stable&os=cli-darwin-arm64' | tar -xf - -C $HOME/.local/bin
+        chmod +x $HOME/.local/bin/code
+    fi
+    if [[ ! -f "$HOME/Library/LaunchAgents/com.visualstudio.code.tunnel.plist" ]]; then
+        code tunnel service install --accept-server-license-terms --name eRMBP
+        launchctl unload $HOME/com.visualstudio.code.tunnel.plist
+        mv $HOME/com.visualstudio.code.tunnel.plist $HOME/Library/LaunchAgents/
+        launchctl bootstrap gui/$(id -u) $HOME/Library/LaunchAgents/com.visualstudio.code.tunnel.plist
+    fi
 fi
 
 if ! gh auth status --hostname github.com >/dev/null 2>&1; then
