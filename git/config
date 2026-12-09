@@ -15,9 +15,13 @@ rb = rebase -i
 r = remote
 s = status
 
-[url "git@github.com:"]
-insteadOf = https://github.com/
-
 [user]
 name = Erazem Kokot
 email = erazem.kokot@devrev.ai
+
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential

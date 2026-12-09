@@ -52,4 +52,6 @@ if [[ $eRMBP == true ]]; then
     fi
 fi
 
-/opt/homebrew/bin/gh login
+if ! gh auth status --hostname github.com >/dev/null 2>&1; then
+	gh auth login --hostname github.com --git-protocol https --web --clipboard
+fi
